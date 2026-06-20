@@ -1,0 +1,110 @@
+=<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Monster Hunt</title>
+   <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+   <header class="navbar">
+      <div class="logo">
+         <img src="images/logo.jpg" alt="Monster Hunt Logo" class="logo-img">
+      </div>
+      <ul class="nav-links">
+         <li><a href="#">Home</a></li>
+         <li><a href="#">Work</a></li>
+         <li><a href="#">About</a></li>
+         <li><a href="#">Contact</a></li>
+      </ul>
+      <button class="cta-btn">&#128269; Search</button>
+   </header>
+
+   <main>
+      <section class="hero">
+         <div class="hero-content">
+            <p class="hero-eyebrow">ENTER THE REALM</p>
+            <h1>Hunt. Connect.<br>Conquer the Demon World.</h1>
+            <p class="hero-sub">Your gateway to the dark realm — track demons, access services, and rise through the ranks.</p>
+            <a href="#" class="hero-btn">Explore the Portal</a>
+         </div>
+         <div class="hero-particles">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+         </div>
+      </section>
+
+      <section class="features">
+         <div class="card" data-delay="0">
+            <div class="card-glow"></div>
+            <div class="card-icon">&#9760;</div>
+            <h2>CONNECTIONS</h2>
+            <p>Every dark demon, one portal. Find, track, and engage across the entire demon network.</p>
+         </div>
+         <div class="card" data-delay="1">
+            <div class="card-glow"></div>
+            <div class="card-icon">&#9876;</div>
+            <h2>SERVICES</h2>
+            <p>From scouting to summoning — reliable services built for every hunter in the realm.</p>
+         </div>
+         <div class="card" data-delay="2">
+            <div class="card-glow"></div>
+            <div class="card-icon">&#9889;</div>
+            <h2>REAL-TIME RESULTS</h2>
+            <p>Live updates on every query. Your mission never waits.</p>
+         </div>
+         <div class="card span-two" data-delay="3">
+            <div class="card-glow"></div>
+            <div class="card-icon">&#128081;</div>
+            <h2>LEADERS</h2>
+            <p>The most powerful demons in the realm are at your command. Consult the top ranks, form alliances, and gain an edge no other hunter has.</p>
+         </div>
+         <div class="card" data-delay="4">
+            <div class="card-glow"></div>
+            <div class="card-icon">&#127956;</div>
+            <h2>WEEKLY GAMES</h2>
+            <p>Battle weekly. Prove your skills against the realm's finest and climb the leaderboard.</p>
+         </div>
+         <div class="card" data-delay="5">
+            <div class="card-glow"></div>
+            <div class="card-icon">&#128274;</div>
+            <h2>UNLOCK FEATURES</h2>
+            <p>Level up under top demon guidance and unlock powers others can't access.</p>
+         </div>
+      </section>
+   </main>
+
+   <footer class="footer">
+      <div class="footer-column">
+         <h3>EXPLORE</h3>
+         <p>Discover our extended universe across all platforms and portals.</p>
+      </div>
+      <div class="footer-column">
+         <h3>SHARE FEEDBACK</h3>
+         <p>Your insights shape the realm. Reach out and let us know what you think.</p>
+      </div>
+      <div class="footer-column">
+         <h3>FOLLOW US</h3>
+         <p>Stay in the loop on Instagram and Facebook for realm updates.</p>
+      </div>
+   </footer>
+
+   <script>
+      // scroll-triggered card entrance
+      const cards = document.querySelectorAll('.card');
+      const observer = new IntersectionObserver((entries) => {
+         entries.forEach(entry => {
+            if (entry.isIntersecting) {
+               const delay = entry.target.dataset.delay || 0;
+               setTimeout(() => {
+                  entry.target.classList.add('visible');
+               }, delay * 120);
+            }
+         });
+      }, { threshold: 0.15 });
+      cards.forEach(card => observer.observe(card));
+   </script>
+
+</body>
+</html>
